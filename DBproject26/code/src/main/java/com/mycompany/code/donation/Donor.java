@@ -20,7 +20,7 @@ public class Donor {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "donor_gen")
     @SequenceGenerator(name = "donor_gen", sequenceName = "donor_seq",
-                    initialValue = 4, allocationSize = 1)
+                    initialValue = 1, allocationSize = 1)
     private Long id;
 
     @Column(nullable = false)
