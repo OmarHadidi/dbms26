@@ -1,14 +1,19 @@
 package com.mycompany.code.food;
 
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import java.time.LocalDate;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class INVENTORY {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "inventory_gen")
+    @SequenceGenerator(name = "inventory_gen", sequenceName = "inventory_seq", initialValue = 1, allocationSize = 1)
     private long id;
     private long quantity;
     private LocalDate expiry_date, manufactory_date;
