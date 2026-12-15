@@ -1,8 +1,15 @@
 package com.mycompany.code;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 import org.flywaydb.core.Flyway;
 
 import com.mycompany.code.data_seeding.DataSeeder;
+import com.mycompany.code.hr.Branch;
+import com.mycompany.code.hr.Department;
+import com.mycompany.code.hr.Volunteer;
+import com.mycompany.code.hr.Worker;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -26,14 +33,14 @@ public class Code {
         // Data Seeding
         DataSeeder ds = new DataSeeder(emf);
         
-        ds.hr.createBranch("Egypt", "Giza", "Sheikh Zayed", "10 El-Sheikh Zayed St XXXX");
-        // ds.hr.createDepartment(2, "Operations", 2);
-        // ds.hr.createWorker(3, "Youssef Adel", "30004120105511", "youssef@charity.org",LocalDate.of(2000, 4, 12), new BigDecimal("7500.00"), "Operations Lead",2, null, "01099887766");
-        // ds.hr.assignManager(2, 3);
-        // ds.hr.createVolunteer(2, "Nour Tarek", "30407110104422", "nour@example.com",LocalDate.of(2004, 7, 11));
-        // ds.hr.createVolunteersAt(2, 2, LocalDate.of(2026, 3, 1), "Delivery", null);
+        Branch br = ds.hr.createBranch("Egypt", "Giza", "Sheikh Zayed", "10 El-Sheikh Zayed St");
+        Department dp = ds.hr.createDepartment("Operations", br.getId());
+        Worker w1 = ds.hr.createWorker("Youssef Adel", "30004120105511", "youssef@charity.org",LocalDate.of(2000, 4, 12), new BigDecimal("7500.00"), "Operations Lead",dp.getId(), null, "01099887766");
+        ds.hr.assignManager(dp.getId(), w1.getId());
+        Volunteer v1 = ds.hr.createVolunteer("Nour Tarek", "30407110104422", "nour@example.com",LocalDate.of(2004, 7, 11));
+        ds.hr.createVolunteersAt(v1.getId(), br.getId(), LocalDate.of(2026, 3, 1), "Delivery", LocalDate.of(2027, 3, 1));
         
-        // // ds.createDonor(2, "Mr Y");
+        // ds.donations.createDonor("Mr Y");
 
         // // ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category 2");
         // // ds.createExpenditure(100.0, "Test Expenditure", testCategory);

@@ -29,7 +29,7 @@ public class DonorOperations {
                 em.getTransaction().rollback();
             }
             System.out.println("Error updating donor: " + e.getMessage());
-            e.printStackTrace();
+            // e.printStackTrace();
         } finally {
             em.close();
         }
@@ -53,7 +53,7 @@ public class DonorOperations {
                 em.getTransaction().rollback();
             }
             System.out.println("Error deleting donor: " + e.getMessage());
-            e.printStackTrace();
+            // e.printStackTrace();
         } finally {
             em.close();
         }
