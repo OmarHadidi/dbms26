@@ -1,5 +1,9 @@
 
     create sequence donor_seq start with 1 increment by 1;
+    create sequence donation_seq start with 1 increment by 1;
+    create sequence item_seq start with 1 increment by 1;
+    create sequence box_item_seq start with 1 increment by 1;
+    create sequence inventory_seq start with 1 increment by 1;
 
     create table BOX (
         id bigint not null,

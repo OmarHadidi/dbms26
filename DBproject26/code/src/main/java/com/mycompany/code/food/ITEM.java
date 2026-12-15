@@ -1,13 +1,20 @@
 package com.mycompany.code.food;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class ITEM {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "item_gen")
+    @SequenceGenerator(name = "item_gen", sequenceName = "item_seq", initialValue = 1, allocationSize = 1)
     private Long id;
     private Long cost;
     private String name, category;
