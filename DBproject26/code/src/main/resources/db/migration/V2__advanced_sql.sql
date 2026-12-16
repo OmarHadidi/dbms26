@@ -36,21 +36,26 @@ CREATE INDEX idx_worker_department_id ON worker(department_id);
 CREATE INDEX idx_worker_supervisor_id ON worker(supervisor_id);
 
 
+
+-- donation ids are numbered per donor (PK is donor_id + id), there is no donation_seq
 CREATE OR REPLACE FUNCTION create_donation(donor_id IN NUMERIC, donation_time IN TIMESTAMP, amount IN NUMERIC, payment_method IN VARCHAR)
 RETURNS NUMERIC
 LANGUAGE plpgsql
 AS $$
-DECLARE id NUMERIC;
+DECLARE new_id NUMERIC;
 BEGIN
-  id := nextval('donation_seq');
+  SELECT COALESCE(MAX(d.id), 0) + 1 INTO new_id
+  FROM donation d
+  WHERE d.donor_id = create_donation.donor_id;
 
   INSERT INTO donation(id, donor_id, donation_time, amount, payment_method)
-  VALUES(id, donor_id, donation_time, amount, payment_method);
+  VALUES(new_id, donor_id, donation_time, amount, payment_method);
 
-  RETURN id;
+  RETURN new_id;
 END
 $$;
 
+-- the insert used item_category and item_cost, which are not parameter names
 CREATE OR REPLACE FUNCTION add_item(item_name IN VARCHAR, category IN VARCHAR, cost IN NUMERIC)
 RETURNS NUMERIC
 LANGUAGE plpgsql
@@ -58,9 +63,10 @@ AS $$
 DECLARE id NUMERIC;
 BEGIN
   id := nextval('item_seq');
+
   INSERT INTO item(id, name, category, cost)
-  VALUES(id, item_name, item_category, item_cost);
-  
+  VALUES(id, item_name, category, cost);
+
   RETURN id;
 END
 $$;
@@ -88,6 +94,8 @@ BEGIN
   VALUES(id, item_id, quantity, manufacture_date, expiry_date);
 END
 $$;
+
+
 
 
 -- 1. Donor Donation Summary
