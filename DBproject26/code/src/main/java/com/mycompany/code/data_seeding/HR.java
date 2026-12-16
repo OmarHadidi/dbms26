@@ -11,6 +11,8 @@ import com.mycompany.code.hr.Worker;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class HR {
     private EntityManagerFactory emf;

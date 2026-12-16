@@ -4,9 +4,12 @@ import org.flywaydb.core.Flyway;
 
 import com.mycompany.code.data_seeding.DataSeeder;
 import com.mycompany.code.donation.Donor;
+import com.mycompany.code.poor.PoorRegion;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Code {
 
