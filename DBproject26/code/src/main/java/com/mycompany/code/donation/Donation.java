@@ -3,6 +3,9 @@ package com.mycompany.code.donation;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -22,6 +25,7 @@ public class Donation {
   @ManyToOne
   @MapsId("donor")
   @JoinColumn(name = "donor_id", nullable = false)
+  @OnDelete(action=OnDeleteAction.CASCADE)
   private Donor donor;
 
   @Column(name = "donation_time", nullable = false)

@@ -24,6 +24,8 @@ public class DonorOperations {
             }
             donor.setName(newName);
             em.getTransaction().commit();
+            System.out.println("SUCCESSFULLY updating donor: " + donor.getId());
+
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
@@ -48,6 +50,8 @@ public class DonorOperations {
             }
             em.remove(donor);
             em.getTransaction().commit();
+            System.out.println("SUCCESSFULLY deleted donor ");
+
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
@@ -59,9 +63,20 @@ public class DonorOperations {
         }
     }
 
-    // public static void main(String[] args) {
-    //     DonorOperations ops = new DonorOperations();
-    //     ops.updateName(1L, "New Name");
-    //     ops.deleteDonor(1L);
-    // }
+    // GET
+    public Donor getDonorById(int id) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            return em.find(Donor.class, id);
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            System.out.println("Error deleting donor: " + e.getMessage());
+            // 
+        } finally {
+            em.close();
+        }
+        return null;
+    }
 }
