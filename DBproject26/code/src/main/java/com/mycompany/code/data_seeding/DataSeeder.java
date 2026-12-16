@@ -17,6 +17,7 @@ import com.mycompany.code.hr.Volunteer;
 import com.mycompany.code.hr.Worker;
 import com.mycompany.code.poor.PoorRegion;
 
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 
 public class DataSeeder {
@@ -34,6 +35,23 @@ public class DataSeeder {
         hr = new HR(emf);
         poor = new Poor(emf);
         food = new Food(emf);
+    }
+
+    // the materialized views are created by the migrations, before there is any data
+    public void refreshMaterializedViews() {
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.createNativeQuery("REFRESH MATERIALIZED VIEW mv_expenditure_category_summary").executeUpdate();
+            em.createNativeQuery("REFRESH MATERIALIZED VIEW mv_branch_activity_summary").executeUpdate();
+            em.getTransaction().commit();
+            System.out.println("REFRESHED MATERIALIZED VIEWS");
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            System.out.println("ROLLBACK Refreshing Materialized Views: " + e.getMessage());
+        } finally {
+            em.close();
+        }
     }
 
     public void seedHR() {
