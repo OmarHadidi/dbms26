@@ -1,11 +1,16 @@
 package com.mycompany.code.food;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class BOX_OPERATION {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "box_operation_gen")
+    @SequenceGenerator(name = "box_operation_gen", sequenceName = "box_operation_seq", initialValue = 1, allocationSize = 1)
     private Long id;
     private Long amount;
 

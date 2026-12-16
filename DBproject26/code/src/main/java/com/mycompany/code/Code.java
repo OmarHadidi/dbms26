@@ -31,6 +31,7 @@ public class Code {
         // ds.seedDonations();
         // ds.seedExpenses();
         ds.seedFood();
+        ds.refreshMaterializedViews();
         
 
         // -- DELETE & UPDATE

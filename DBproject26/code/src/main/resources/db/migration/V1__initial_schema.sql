@@ -17,6 +17,8 @@
     create sequence volunteer_seq start with 1 increment by 1;
 
     create sequence worker_seq start with 1 increment by 1;
+-- box_operation had no id generator, so inserts failed
+CREATE SEQUENCE box_operation_seq START WITH 1 INCREMENT BY 1;
 
     create table BOX (
         id bigint not null,
