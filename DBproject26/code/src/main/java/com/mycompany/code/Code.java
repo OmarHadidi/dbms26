@@ -3,7 +3,6 @@ package com.mycompany.code;
 import org.flywaydb.core.Flyway;
 
 import com.mycompany.code.data_seeding.DataSeeder;
-import com.mycompany.code.donation.Donor;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -27,20 +26,20 @@ public class Code {
 
         // Data Seeding
         DataSeeder ds = new DataSeeder(emf);
-        ds.seedHR();
-        ds.seedPoor();
-        ds.seedDonations();
-        ds.seedExpenses();
+        // ds.seedHR();
+        // ds.seedPoor();
+        // ds.seedDonations();
+        // ds.seedExpenses();
         ds.seedFood();
         
 
         // -- DELETE & UPDATE
-        DonorOperations ops = new DonorOperations();
+        // DonorOperations ops = new DonorOperations();
 
-        Donor donor1 = ops.getDonorById(1);
-        Donor donor2 = ops.getDonorById(2);
-        ops.updateName(donor1.getId(), "Ahmed Hassan");
-        ops.deleteDonor((long)donor2.getId());
+        // Donor donor1 = ops.getDonorById(1);
+        // Donor donor2 = ops.getDonorById(2);
+        // ops.updateName(donor1.getId(), "Ahmed Hassan");
+        // ops.deleteDonor((long)donor2.getId());
         
         emf.close();
     }

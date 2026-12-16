@@ -10,6 +10,7 @@ import com.mycompany.code.expenses.Expenditure;
 import com.mycompany.code.expenses.ExpenditureCategory;
 import com.mycompany.code.food.BOX;
 import com.mycompany.code.food.ITEM;
+import com.mycompany.code.food.ORGANIZATION;
 import com.mycompany.code.food.ORGANIZATION_OPERATION;
 import com.mycompany.code.hr.Branch;
 import com.mycompany.code.hr.Department;
@@ -129,14 +130,14 @@ public class DataSeeder {
         BOX familyBox = food.insertBox(emf, "Family Food Package", null);
         BOX emergencyBox = food.insertBox(emf, "Emergency Relief Package", null);
 
-        food.insertOrganization(emf, "Cairo", "Egyptian", "Hope Organization");
-        food.insertOrganization(emf, "Giza", "Egyptian", "Egyptian Food Bank");
+        ORGANIZATION org1 = food.insertOrganization(emf, "Cairo", "Egyptian", "Hope Organization");
+        ORGANIZATION org2 = food.insertOrganization(emf, "Giza", "Egyptian", "Egyptian Food Bank");
 
         ORGANIZATION_OPERATION operation1 =
-                food.insertOrganizationOperation(emf, "2026-12-10", null);
+                food.insertOrganizationOperation(emf, "2026-12-10", org1.getId());
 
         ORGANIZATION_OPERATION operation2 =
-                food.insertOrganizationOperation(emf, "2026-12-12", null);
+                food.insertOrganizationOperation(emf, "2026-12-12", org2.getId());
 
         food.addItemToBox(emf, 10L, familyBox.getId(), rice.getId());
         food.addItemToBox(emf, 20L, emergencyBox.getId(), pasta.getId());

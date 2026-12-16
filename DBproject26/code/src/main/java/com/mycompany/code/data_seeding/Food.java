@@ -148,31 +148,26 @@ public class Food {
         return null;
     }
 
-    public ORGANIZATION_OPERATION insertOrganizationOperation(EntityManagerFactory emf, String handedAt, Long id) {
+    public ORGANIZATION_OPERATION insertOrganizationOperation(EntityManagerFactory emf,
+                                                          String handedAt, Long orgId) {
         EntityManager em = emf.createEntityManager();
         try {
-            // start the transaction
             em.getTransaction().begin();
 
-            // create an object from ORGANIZATION_OPERATION class
+            ORGANIZATION org = em.find(ORGANIZATION.class, orgId);
+            if (org == null) {
+                throw new IllegalArgumentException("No organization with id " + orgId);
+            }
             ORGANIZATION_OPERATION op = new ORGANIZATION_OPERATION(handedAt);
-
-            // save changes
+            op.setOrganization(org);
             em.persist(op);
 
-            // committing changes
             em.getTransaction().commit();
-
-            System.out.println("Organization Operation inserted successfully: ID " + id);
             return op;
-
         } catch (Exception e) {
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-            
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            System.out.println("ROLLBACK Creating Operation: " + e.getMessage());
         } finally {
-            // close the connection
             em.close();
         }
         return null;
