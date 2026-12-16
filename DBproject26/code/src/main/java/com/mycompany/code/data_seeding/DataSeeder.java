@@ -94,6 +94,10 @@ public class DataSeeder {
         donations.createDonation(dnr2.getId(), 1, new BigDecimal("51200.15"),
                 PaymentMethod.BANK_TRANSFER, LocalDateTime.now());
 
+        Donor dnr3 = donations.createDonor("Mahmoud Eid");
+        donations.createDonation(dnr3.getId(), 1, new BigDecimal("3000"),
+                PaymentMethod.CASH, LocalDateTime.now());
+
     }
 
     public void seedExpenses() {
