@@ -4,19 +4,16 @@ import org.flywaydb.core.Flyway;
 
 import com.mycompany.code.data_seeding.DataSeeder;
 import com.mycompany.code.donation.Donor;
-import com.mycompany.code.poor.PoorRegion;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 
 public class Code {
 
     public static void main(String[] args) {
 
         Flyway.configure()
-                .dataSource("jdbc:postgresql://localhost:5432/test",
+                .dataSource("jdbc:postgresql://localhost:5432/dbms26",
                         "postgres", "admin")
                 .load()
                 .migrate();
