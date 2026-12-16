@@ -1,12 +1,24 @@
 package com.mycompany.code.hr;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "department")
 public class Department {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "dep_gen")
+    @SequenceGenerator(name = "dep_gen", sequenceName = "dep_seq",
+                    initialValue = 1, allocationSize = 1)
     private int id;
 
     @Column(name = "name", length = 100, nullable = false)

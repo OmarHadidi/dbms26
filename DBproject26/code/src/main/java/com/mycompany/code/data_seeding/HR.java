@@ -1,6 +1,14 @@
 package com.mycompany.code.data_seeding;
 
-import com.mycompany.code.hr.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import com.mycompany.code.hr.Branch;
+import com.mycompany.code.hr.Department;
+import com.mycompany.code.hr.Volunteer;
+import com.mycompany.code.hr.VolunteersAt;
+import com.mycompany.code.hr.Worker;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import java.math.BigDecimal;
@@ -13,19 +21,19 @@ public class HR {
         this.emf = emf;
     }
 
-    public Branch createBranch(int id, String country, String state, String city, String street) {
+    public Branch createBranch(String country, String state, String city, String street) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
             Branch branch = new Branch();
-            branch.setId(id);
+            // branch.setId(id);
             branch.setCountry(country);
             branch.setState(state);
             branch.setCity(city);
             branch.setStreet(street);
             em.persist(branch);
             em.getTransaction().commit();
-            System.out.println("ADDED BRANCH " + id);
+            System.out.println("ADDED BRANCH " + branch.getStreet());
             return branch;
         } catch (Exception e) {
             if (em.getTransaction().isActive()) em.getTransaction().rollback();
@@ -36,7 +44,7 @@ public class HR {
         return null;
     }
 
-    public Department createDepartment(int id, String name, int branchId) {
+    public Department createDepartment(String name, int branchId) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
@@ -45,7 +53,7 @@ public class HR {
                 throw new IllegalArgumentException("No branch with id " + branchId);
             }
             Department dept = new Department();
-            dept.setId(id);
+            // dept.setId(id);
             dept.setName(name);
             dept.setBranch(branch);
             dept.setManager(null);
@@ -62,7 +70,7 @@ public class HR {
         return null;
     }
 
-    public Worker createWorker(int id, String name, String nationalId, String email,
+    public Worker createWorker(String name, String nationalId, String email,
                                LocalDate birthdate, BigDecimal salary, String job,
                                int departmentId, Integer supervisorId, String... phones) {
         EntityManager em = emf.createEntityManager();
@@ -75,7 +83,7 @@ public class HR {
             Worker supervisor = supervisorId != null ? em.find(Worker.class, supervisorId) : null;
 
             Worker worker = new Worker();
-            worker.setId(id);
+            // worker.setId(id);
             worker.setName(name);
             worker.setNationalId(nationalId);
             worker.setEmail(email);
@@ -122,13 +130,13 @@ public class HR {
         return null;
     }
 
-    public Volunteer createVolunteer(int id, String name, String nationalId,
+    public Volunteer createVolunteer(String name, String nationalId,
                                      String email, LocalDate birthdate) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
             Volunteer volunteer = new Volunteer();
-            volunteer.setId(id);
+            // volunteer.setId(id);
             volunteer.setName(name);
             volunteer.setNationalId(nationalId);
             volunteer.setEmail(email);

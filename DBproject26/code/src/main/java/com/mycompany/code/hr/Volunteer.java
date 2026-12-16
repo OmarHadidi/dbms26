@@ -1,13 +1,23 @@
 package com.mycompany.code.hr;
 
-import jakarta.persistence.*;
 import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "volunteer")
 public class Volunteer {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "volunteer_gen")
+    @SequenceGenerator(name = "volunteer_gen", sequenceName = "volunteer_seq",
+                    initialValue = 1, allocationSize = 1)
     private int id;
 
     @Column(name = "name", length = 100, nullable = false)

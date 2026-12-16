@@ -18,8 +18,8 @@ public class BOX_OPERATION {
     public BOX_OPERATION() {
     }
 
-    public BOX_OPERATION(Long id, Long amount, BOX box, ORGANIZATION_OPERATION operation) {
-        this.id = id;
+    public BOX_OPERATION( Long amount, BOX box, ORGANIZATION_OPERATION operation) {
+        // this.id = id;
         this.amount = amount;
         this.box = box;
         this.operation = operation;

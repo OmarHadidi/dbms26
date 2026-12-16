@@ -1,16 +1,30 @@
 package com.mycompany.code.hr;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "worker")
 public class Worker {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "worker_gen")
+    @SequenceGenerator(name = "worker_gen", sequenceName = "worker_seq",
+                    initialValue = 1, allocationSize = 1)
     private int id;
 
     @Column(name = "name", length = 100, nullable = false)

@@ -1,13 +1,19 @@
 package com.mycompany.code.food;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class ORGANIZATION {
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "org_gen")
+    @SequenceGenerator(name = "org_gen", sequenceName = "org_seq", initialValue = 1, allocationSize = 1)
     private Long id;
     private String region, nationality, name;
 
@@ -17,8 +23,8 @@ public class ORGANIZATION {
     public ORGANIZATION() {
     }
 
-    public ORGANIZATION(Long id, String region, String nationality, String name) {
-        this.id = id;
+    public ORGANIZATION( String region, String nationality, String name) {
+        // this.id = id;
         this.region = region;
         this.nationality = nationality;
         this.name = name;

@@ -1,12 +1,21 @@
 package com.mycompany.code.hr;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "branch")
 public class Branch {
 
-    @Id
+   @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "branch_gen")
+    @SequenceGenerator(name = "branch_gen", sequenceName = "branch_seq",
+                    initialValue = 1, allocationSize = 1)
     private int id;
 
     @Column(name = "country", length = 60, nullable = false)

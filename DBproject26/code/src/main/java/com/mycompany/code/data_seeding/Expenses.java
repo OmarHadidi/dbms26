@@ -42,7 +42,7 @@ public class Expenses {
         try {
             em.getTransaction().begin();
 
-            Expenditure expenditure = new Expenditure(null, amount, reason, category);
+            Expenditure expenditure = new Expenditure(amount, reason, category);
 
             em.persist(expenditure);
             em.getTransaction().commit();
