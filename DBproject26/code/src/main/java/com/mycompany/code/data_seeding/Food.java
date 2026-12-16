@@ -20,14 +20,14 @@ public class Food {
         this.emf = emf;
     }
 
-    public static void insertItem(EntityManagerFactory emf, Long id, Long cost, String name, String category) {
+    public ITEM insertItem(EntityManagerFactory emf,  Long cost, String name, String category) {
         EntityManager em = emf.createEntityManager();
         try {
             // start the transaction
             em.getTransaction().begin();
 
             // create an object from ITEM class
-            ITEM item = new ITEM(id, cost, name, category);
+            ITEM item = new ITEM( cost, name, category);
 
             // save changes
             em.persist(item);
@@ -36,19 +36,21 @@ public class Food {
             em.getTransaction().commit();
 
             System.out.println("Item inserted successfully: " + name);
+            return item;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 
-    public static void insertInventory(EntityManagerFactory emf, long id, long quantity,
+    public INVENTORY insertInventory(EntityManagerFactory emf,  long quantity,
                                        LocalDate expiryDate, LocalDate manufactoryDate, Long itemId) {
         EntityManager em = emf.createEntityManager();
         try {
@@ -59,7 +61,7 @@ public class Food {
             ITEM item = em.find(ITEM.class, itemId);
 
             // create an object from INVENTORY class
-            INVENTORY inv = new INVENTORY(id, quantity, expiryDate, manufactoryDate);
+            INVENTORY inv = new INVENTORY( quantity, expiryDate, manufactoryDate);
             inv.setItem(item);
 
             // save changes
@@ -68,27 +70,31 @@ public class Food {
             // committing changes
             em.getTransaction().commit();
 
-            System.out.println("Inventory inserted successfully: ID " + id);
+            System.out.println("Inventory inserted successfully: ID " + inv.getId());
+
+            return inv;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
-            // close the connection
+            // close the c
+            // return null;onnection
             em.close();
         }
+        return null;
     }
 
-    public static void insertBox(EntityManagerFactory emf, String description, Long id) {
+    public BOX insertBox(EntityManagerFactory emf, String description, Long id) {
         EntityManager em = emf.createEntityManager();
         try {
             // start the transaction
             em.getTransaction().begin();
 
             // create an object from BOX class
-            BOX box = new BOX(description, id);
+            BOX box = new BOX(description);
 
             // save changes
             em.persist(box);
@@ -97,19 +103,21 @@ public class Food {
             em.getTransaction().commit();
 
             System.out.println("Box inserted successfully: " + description);
+            return box;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 
-    public static void insertOrganization(EntityManagerFactory emf, Long id, String region,
+    public ORGANIZATION insertOrganization(EntityManagerFactory emf,  String region,
                                           String nationality, String name) {
         EntityManager em = emf.createEntityManager();
         try {
@@ -117,7 +125,7 @@ public class Food {
             em.getTransaction().begin();
 
             // create an object from ORGANIZATION class
-            ORGANIZATION org = new ORGANIZATION(id, region, nationality, name);
+            ORGANIZATION org = new ORGANIZATION( region, nationality, name);
 
             // save changes
             em.persist(org);
@@ -126,26 +134,28 @@ public class Food {
             em.getTransaction().commit();
 
             System.out.println("Organization inserted successfully: " + name);
+            return org;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 
-    public static void insertOrganizationOperation(EntityManagerFactory emf, String handedAt, Long id) {
+    public ORGANIZATION_OPERATION insertOrganizationOperation(EntityManagerFactory emf, String handedAt, Long id) {
         EntityManager em = emf.createEntityManager();
         try {
             // start the transaction
             em.getTransaction().begin();
 
             // create an object from ORGANIZATION_OPERATION class
-            ORGANIZATION_OPERATION op = new ORGANIZATION_OPERATION(handedAt, id);
+            ORGANIZATION_OPERATION op = new ORGANIZATION_OPERATION(handedAt);
 
             // save changes
             em.persist(op);
@@ -154,19 +164,21 @@ public class Food {
             em.getTransaction().commit();
 
             System.out.println("Organization Operation inserted successfully: ID " + id);
+            return op;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 
-    public static void insertBoxItem(EntityManagerFactory emf, Long id, Long quantity, Long boxId, Long itemId) {
+    public BOX_ITEM addItemToBox(EntityManagerFactory emf,  Long quantity, Long boxId, Long itemId) {
         EntityManager em = emf.createEntityManager();
         try {
             // start the transaction
@@ -178,7 +190,7 @@ public class Food {
 
             // create an object from BOX_ITEM class
             BOX_ITEM boxItem = new BOX_ITEM();
-            boxItem.setId(id);
+            // boxItem.setId(id);
             boxItem.setQuantity(quantity);
             boxItem.setBox(box);
             boxItem.setItem(item);
@@ -189,20 +201,22 @@ public class Food {
             // committing changes
             em.getTransaction().commit();
 
-            System.out.println("Box Item inserted successfully: ID " + id);
+            System.out.println("Box Item inserted successfully: ID " + boxItem.getId());
+            return boxItem;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 
-    public static void insertBoxOperation(EntityManagerFactory emf, Long id, Long amount,
+    public BOX_OPERATION insertBoxOperation(EntityManagerFactory emf,  Long amount,
                                           Long boxId, Long operationId) {
         EntityManager em = emf.createEntityManager();
         try {
@@ -215,7 +229,7 @@ public class Food {
 
             // create an object from BOX_OPERATION class
             BOX_OPERATION boxOp = new BOX_OPERATION();
-            boxOp.setId(id);
+            // boxOp.setId(id);
             boxOp.setAmount(amount);
             boxOp.setBox(box);
             boxOp.setOperation(operation);
@@ -226,16 +240,18 @@ public class Food {
             // committing changes
             em.getTransaction().commit();
 
-            System.out.println("Box Operation inserted successfully: ID " + id);
+            System.out.println("Box Operation inserted successfully: ID " + boxOp.getId());
+            return boxOp;
 
         } catch (Exception e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
-            e.printStackTrace();
+            
         } finally {
             // close the connection
             em.close();
         }
+        return null;
     }
 }

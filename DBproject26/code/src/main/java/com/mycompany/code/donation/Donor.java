@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 public class Donor {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
+  private int id;
 
   @Column(nullable = false)
   private String name;
@@ -24,7 +24,7 @@ public class Donor {
     this.name = name;
   }
 
-  public Long getId() {
+  public int getId() {
     return id;
   }
 

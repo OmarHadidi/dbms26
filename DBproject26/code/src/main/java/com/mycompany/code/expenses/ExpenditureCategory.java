@@ -20,12 +20,12 @@ public class ExpenditureCategory {
   public ExpenditureCategory() {
   }
 
-  public ExpenditureCategory(String name) {
-    this(null, name);
-  }
+  // public ExpenditureCategory(String name) {
+  //   this(null, name);
+  // }
 
-  public ExpenditureCategory(Long id, String name) {
-    this.id = id;
+  public ExpenditureCategory(String name) {
+    // this.id = id;
     this.name = name;
   }
 

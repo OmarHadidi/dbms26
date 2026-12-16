@@ -24,8 +24,8 @@ public class INVENTORY {
     public INVENTORY() {
     }
 
-    public INVENTORY(long id, long quantity, LocalDate expiry_date, LocalDate manufactory_date) {
-        this.id = id;
+    public INVENTORY( long quantity, LocalDate expiry_date, LocalDate manufactory_date) {
+        // this.id = id;
         this.quantity = quantity;
         this.expiry_date = expiry_date;
         this.manufactory_date = manufactory_date;

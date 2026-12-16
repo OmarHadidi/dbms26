@@ -29,7 +29,7 @@ public class Expenditure {
   public Expenditure() {
   }
 
-  public Expenditure(Long id, double amount, String reason, ExpenditureCategory category) {
+  public Expenditure( double amount, String reason, ExpenditureCategory category) {
     this.id = id;
     this.amount = amount;
     this.reason = reason;

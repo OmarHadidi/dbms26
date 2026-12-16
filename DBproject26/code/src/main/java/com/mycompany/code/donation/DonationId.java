@@ -5,13 +5,13 @@ import java.util.Objects;
 
 // Composite key of the weak entity: owner (donor) + partial key (id)
 public class DonationId implements Serializable {
-    private Long donor; // same name as the field in Donation, type of Donor's id
-    private Long id;
+    private int donor; // same name as the field in Donation, type of Donor's id
+    private int id;
 
     public DonationId() {
     }
 
-    public DonationId(Long donor, Long id) {
+    public DonationId(int donor, int id) {
         this.donor = donor;
         this.id = id;
     }

@@ -16,9 +16,9 @@ public class BOX {
     public BOX() {
     }
 
-    public BOX(String description, Long id) {
+    public BOX(String description) {
         this.description = description;
-        this.id = id;
+        // this.id = id;
     }
 
     public String getDescription() {

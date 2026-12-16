@@ -25,8 +25,8 @@ public class ITEM {
     public ITEM() {
     }
 
-    public ITEM(Long id, Long cost, String name, String category) {
-        this.id = id;
+    public ITEM( Long cost, String name, String category) {
+        // this.id = id;
         this.cost = cost;
         this.name = name;
         this.category = category;

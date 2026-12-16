@@ -20,9 +20,9 @@ public class ORGANIZATION_OPERATION {
     public ORGANIZATION_OPERATION() {
     }
 
-    public ORGANIZATION_OPERATION(String handed_at, Long id) {
+    public ORGANIZATION_OPERATION(String handed_at) {
         this.handed_at = handed_at;
-        this.id = id;
+        // this.id = id;
     }
 
     public ORGANIZATION getOrganization() {
@@ -45,7 +45,7 @@ public class ORGANIZATION_OPERATION {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    // public void setId(Long id) {
+    //     this.id = id;
+    // }
 }

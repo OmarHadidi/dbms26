@@ -12,7 +12,7 @@ public class DonorOperations {
     EntityManagerFactory emf = Persistence.createEntityManagerFactory("myPU");
 
     // UPDATE: change one column (the name)
-    public void updateName(Long id, String newName) {
+    public void updateName(int id, String newName) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
@@ -29,7 +29,7 @@ public class DonorOperations {
                 em.getTransaction().rollback();
             }
             System.out.println("Error updating donor: " + e.getMessage());
-            // e.printStackTrace();
+            // 
         } finally {
             em.close();
         }
@@ -53,7 +53,7 @@ public class DonorOperations {
                 em.getTransaction().rollback();
             }
             System.out.println("Error deleting donor: " + e.getMessage());
-            // e.printStackTrace();
+            // 
         } finally {
             em.close();
         }

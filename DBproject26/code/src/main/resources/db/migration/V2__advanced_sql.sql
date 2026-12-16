@@ -44,8 +44,8 @@ DECLARE id NUMERIC;
 BEGIN
   id := nextval('donation_seq');
 
-  INSERT INTO donation(id, donor_id, donation_time, amount, payment_method)
-  VALUES(id, donor_id, donation_time, amount, payment_method);
+  INSERT INTO donation( donor_id, donation_time, amount, payment_method)
+  VALUES( donor_id, donation_time, amount, payment_method);
 
   RETURN id;
 END
@@ -58,8 +58,8 @@ AS $$
 DECLARE id NUMERIC;
 BEGIN
   id := nextval('item_seq');
-  INSERT INTO item(id, name, category, cost)
-  VALUES(id, item_name, item_category, item_cost);
+  INSERT INTO item( name, category, cost)
+  VALUES( item_name, item_category, item_cost);
   
   RETURN id;
 END
@@ -72,8 +72,8 @@ DECLARE id NUMERIC;
 BEGIN
   id := nextval('box_item_seq');
 
-  INSERT INTO box_item(id, box_id, item_id, quantity)
-  VALUES(id, box_id, item_id, quantity);
+  INSERT INTO box_item( box_id, item_id, quantity)
+  VALUES( box_id, item_id, quantity);
 END
 $$;
 
@@ -84,7 +84,7 @@ DECLARE id NUMERIC;
 BEGIN
   id := nextval('inventory_seq');
 
-  INSERT INTO inventory(id, item_id, quantity, manufactory_date, expiry_date)
-  VALUES(id, item_id, quantity, manufacture_date, expiry_date);
+  INSERT INTO inventory( item_id, quantity, manufactory_date, expiry_date)
+  VALUES( item_id, quantity, manufacture_date, expiry_date);
 END
 $$;

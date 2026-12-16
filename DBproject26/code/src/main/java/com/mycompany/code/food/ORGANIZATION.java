@@ -23,8 +23,8 @@ public class ORGANIZATION {
     public ORGANIZATION() {
     }
 
-    public ORGANIZATION(Long id, String region, String nationality, String name) {
-        this.id = id;
+    public ORGANIZATION( String region, String nationality, String name) {
+        // this.id = id;
         this.region = region;
         this.nationality = nationality;
         this.name = name;

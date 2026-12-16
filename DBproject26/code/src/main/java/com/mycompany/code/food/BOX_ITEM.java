@@ -24,8 +24,7 @@ public class BOX_ITEM {
     public BOX_ITEM() {
     }
 
-    public BOX_ITEM(Long id, Long quantity, BOX box, ITEM item) {
-        this.id = id;
+    public BOX_ITEM(Long quantity, BOX box, ITEM item) {
         this.quantity = quantity;
         this.box = box;
         this.item = item;
@@ -35,9 +34,9 @@ public class BOX_ITEM {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    // public void setId(Long id) {
+    //     this.id = id;
+    // }
 
     public Long getQuantity() {
         return quantity;
